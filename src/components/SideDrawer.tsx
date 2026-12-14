@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X, GraduationCap, BarChart3, FileText, HardDrive, Calculator, Eye, Clock, FileDown, Gamepad2, Search, User, Wrench, Sparkles, Zap, CopyX, ScanText } from 'lucide-react';
+import { Menu, X, GraduationCap, BarChart3, FileText, HardDrive, Calculator, Eye, Clock, FileDown, Gamepad2, Search, User, Wrench, Sparkles, Zap, CopyX, ScanText, Scissors } from 'lucide-react';
 
 const sections = [
   {
@@ -23,6 +23,7 @@ const sections = [
       { name: 'PDF Tool', url: 'https://pdfcraft.devtoolcafe.com/en/', icon: FileDown },
       { name: 'PDF Deduplicator', url: 'https://script-to-site.vercel.app/', icon: CopyX },
       { name: 'Scan2Text', url: 'https://textgrabber.vercel.app/', icon: ScanText },
+      { name: 'PDF Splitter', url: 'https://page-range-pdf-splitter.vercel.app', icon: Scissors },
     ],
   },
   {

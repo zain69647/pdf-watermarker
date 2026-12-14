@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -20,6 +20,7 @@ export type Database = {
           total_watermarked: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           total_watermarked?: number

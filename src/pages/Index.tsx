@@ -227,7 +227,25 @@ const Index = () => {
   const hasErrors = files.some(f => f.status === 'error');
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="winter-page min-h-screen">
+      <div className="winter-snowfall" aria-hidden="true">
+        {Array.from({ length: 22 }, (_, index) => {
+          const size = 3 + (index % 3);
+
+          return (
+            <span
+              key={index}
+              style={{
+                left: `${(index * 47) % 100}%`,
+                width: `${size}px`,
+                height: `${size}px`,
+                animationDelay: `-${(index * 7) % 23}s`,
+                animationDuration: `${17 + (index % 5) * 3}s`,
+              }}
+            />
+          );
+        })}
+      </div>
 
       {/* Global counter banner */}
       <div

@@ -229,8 +229,8 @@ const Index = () => {
   return (
     <div className="winter-page min-h-screen">
       <div className="winter-snowfall" aria-hidden="true">
-        {Array.from({ length: 22 }, (_, index) => {
-          const size = 3 + (index % 3);
+        {Array.from({ length: 34 }, (_, index) => {
+          const size = 5 + (index % 5);
 
           return (
             <span
@@ -239,13 +239,14 @@ const Index = () => {
                 left: `${(index * 47) % 100}%`,
                 width: `${size}px`,
                 height: `${size}px`,
-                animationDelay: `-${(index * 7) % 23}s`,
-                animationDuration: `${17 + (index % 5) * 3}s`,
+                animationDelay: `-${(index * 5) % 19}s`,
+                animationDuration: `${12 + (index % 5) * 2}s`,
               }}
             />
           );
         })}
       </div>
+      <div className="winter-snowbanks" aria-hidden="true" />
 
       {/* Global counter banner */}
       <div

@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 214 25% 93%;
+    --background: 214 24% 89%;
     --foreground: 222 40% 14%;
 
     --card: 210 28% 97%;
@@ -51,8 +51,8 @@
     --shadow-medium: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
     --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.05);
 
-    --winter-glow: 205 60% 96%;
-    --winter-snow: 203 48% 78%;
+    --winter-glow: 205 38% 91%;
+    --winter-snow: 203 48% 97%;
   }
 }
 
@@ -74,7 +74,7 @@
 @layer utilities {
   .winter-page {
     background:
-      radial-gradient(ellipse at 12% 8%, hsl(var(--winter-glow) / 0.9), transparent 42%),
+      radial-gradient(ellipse at 12% 8%, hsl(var(--winter-glow) / 0.72), transparent 42%),
       linear-gradient(155deg, hsl(var(--background)), hsl(var(--winter-glow)) 52%, hsl(var(--background)));
   }
 
@@ -86,17 +86,55 @@
     pointer-events: none;
   }
 
+  .winter-snowbanks {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .winter-snowbanks::before,
+  .winter-snowbanks::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .winter-snowbanks::before {
+    background:
+      radial-gradient(ellipse 150px 105px at 0% 100%, hsl(0 0% 100% / 0.94), hsl(0 0% 100% / 0.6) 40%, transparent 76%),
+      radial-gradient(ellipse 150px 105px at 100% 100%, hsl(0 0% 100% / 0.94), hsl(0 0% 100% / 0.6) 40%, transparent 76%),
+      radial-gradient(ellipse 62vw 48px at 50% 100%, hsl(0 0% 100% / 0.8), transparent 100%),
+      linear-gradient(to top, hsl(0 0% 100% / 0.5), transparent 38px);
+    filter: drop-shadow(0 -2px 6px hsl(205 35% 70% / 0.24));
+  }
+
+  .winter-snowbanks::after {
+    background:
+      radial-gradient(ellipse 34px 86px at 0% 12%, hsl(0 0% 100% / 0.72), transparent 100%),
+      radial-gradient(ellipse 48px 112px at 0% 39%, hsl(0 0% 100% / 0.82), transparent 100%),
+      radial-gradient(ellipse 34px 96px at 0% 72%, hsl(0 0% 100% / 0.72), transparent 100%),
+      radial-gradient(ellipse 38px 96px at 100% 18%, hsl(0 0% 100% / 0.72), transparent 100%),
+      radial-gradient(ellipse 50px 110px at 100% 52%, hsl(0 0% 100% / 0.82), transparent 100%),
+      radial-gradient(ellipse 34px 86px at 100% 84%, hsl(0 0% 100% / 0.72), transparent 100%);
+  }
+
   .winter-snowfall span {
     position: absolute;
     top: -12px;
     border-radius: 9999px;
-    background-color: hsl(var(--winter-snow) / 0.7);
-    box-shadow: 0 0 5px hsl(var(--winter-snow) / 0.45);
+    background-color: hsl(var(--winter-snow) / 0.95);
+    box-shadow: 0 0 7px hsl(var(--winter-snow) / 0.8), 0 0 13px hsl(var(--winter-snow) / 0.42);
     animation: winter-fall linear infinite;
   }
 
   .winter-snowfall span:nth-child(even) {
-    --winter-drift: -14px;
+    --winter-drift: -24px;
+  }
+
+  .winter-snowfall span:nth-child(3n) {
+    filter: blur(1px);
   }
 
   @keyframes winter-fall {

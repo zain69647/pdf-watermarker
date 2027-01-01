@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 214 24% 82%;
+    --background: 214 24% 89%;
     --foreground: 222 40% 14%;
 
     --card: 210 28% 97%;
@@ -51,7 +51,7 @@
     --shadow-medium: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
     --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.05);
 
-    --winter-glow: 205 32% 83%;
+    --winter-glow: 205 38% 91%;
     --winter-snow: 203 48% 97%;
   }
 }
